@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>小红书</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <header class="header" id="header">
+            <div class="header-title">小红书</div>
+            <div class="header-right">
+                <i class="ri-search-line"></i>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="page active" id="home-page">
+                <div class="tabs-header">
+                    <div class="tab-item active" data-tab="recommend">推荐</div>
+                    <div class="tab-item" data-tab="follow">关注</div>
+                    <div class="tab-item" data-tab="nearby">附近</div>
+                </div>
+                <div class="waterfall" id="waterfall"></div>
+            </div>
+
+            <div class="page" id="profile-page">
+                <div id="profile-content"></div>
+            </div>
+        </main>
+
+        <nav class="bottom-nav">
+            <div class="nav-item active" data-page="home">
+                <i class="ri-home-5-fill"></i>
+                <span>首页</span>
+            </div>
+            <div class="nav-item publish-btn" data-page="publish">
+                <div class="publish-icon">
+                    <i class="ri-add-line"></i>
+                </div>
+            </div>
+            <div class="nav-item" data-page="profile">
+                <i class="ri-user-line"></i>
+                <span>我的</span>
+            </div>
+        </nav>
+
+        <div class="modal-overlay" id="login-modal">
+            <div class="modal login-modal">
+                <div class="modal-close" id="close-login">
+                    <i class="ri-close-line"></i>
+                </div>
+                <div class="login-title">登录小红书</div>
+                <div class="login-form">
+                    <input type="text" class="form-input" id="login-username" placeholder="请输入用户名">
+                    <input type="password" class="form-input" id="login-password" placeholder="请输入密码">
+                    <button class="login-btn" id="do-login">登录</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="detail-modal">
+            <div class="modal detail-modal">
+                <div class="detail-header">
+                    <div class="modal-close" id="close-detail">
+                        <i class="ri-close-line"></i>
+                    </div>
+                </div>
+                <div id="detail-content"></div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="user-list-modal">
+            <div class="modal user-list-modal">
+                <div class="modal-header">
+                    <span id="user-list-title">用户列表</span>
+                    <div class="modal-close" id="close-user-list">
+                        <i class="ri-close-line"></i>
+                    </div>
+                </div>
+                <div id="user-list-content"></div>
+            </div>
+        </div>
+
+        <div class="share-sheet-overlay" id="share-sheet">
+            <div class="share-sheet">
+                <div class="share-title">分享至</div>
+                <div class="share-options">
+                    <div class="share-option">
+                        <i class="ri-wechat-fill" style="color: #07c160"></i>
+                        <span>微信好友</span>
+                    </div>
+                    <div class="share-option">
+                        <i class="ri-wechat-2-fill" style="color: #07c160"></i>
+                        <span>朋友圈</span>
+                    </div>
+                    <div class="share-option">
+                        <i class="ri-qq-fill" style="color: #12b7f5"></i>
+                        <span>QQ</span>
+                    </div>
+                    <div class="share-option">
+                        <i class="ri-link" style="color: #666"></i>
+                        <span>复制链接</span>
+                    </div>
+                </div>
+                <div class="share-cancel" id="close-share">取消</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
