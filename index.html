@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>小红书</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <div id="home-page" class="page active">
+            <header class="header">
+                <div class="header-content">
+                    <div class="logo">小红书</div>
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="搜索笔记、用户">
+                    </div>
+                </div>
+                <div class="tabs">
+                    <span class="tab active">推荐</span>
+                    <span class="tab">关注</span>
+                    <span class="tab">附近</span>
+                </div>
+            </header>
+            <div class="feed-container">
+                <div class="waterfall" id="waterfall-left"></div>
+                <div class="waterfall" id="waterfall-right"></div>
+            </div>
+        </div>
+
+        <div id="publish-page" class="page">
+            <header class="header">
+                <div class="header-content">
+                    <button class="back-btn" onclick="showPage('home')">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <span class="page-title">发布笔记</span>
+                    <button class="publish-btn" onclick="publishPost()">发布</button>
+                </div>
+            </header>
+            <div class="publish-container">
+                <div class="upload-area" id="upload-area">
+                    <i class="fas fa-plus"></i>
+                    <p>点击上传图片</p>
+                    <input type="file" id="image-input" accept="image/*" hidden>
+                </div>
+                <div class="preview-image" id="preview-image"></div>
+                <div class="publish-form">
+                    <input type="text" id="post-title" placeholder="填写标题会有更多赞哦~" class="title-input">
+                    <textarea id="post-content" placeholder="添加正文" class="content-input"></textarea>
+                    <div class="publish-options">
+                        <div class="option-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>添加地点</span>
+                        </div>
+                        <div class="option-item">
+                            <i class="fas fa-at"></i>
+                            <span>@好友</span>
+                        </div>
+                        <div class="option-item">
+                            <i class="fas fa-hashtag"></i>
+                            <span>话题</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="profile-page" class="page">
+            <header class="header profile-header">
+                <div class="header-content">
+                    <span class="page-title">我的</span>
+                    <div class="header-actions">
+                        <i class="fas fa-cog" onclick="showSettings()"></i>
+                    </div>
+                </div>
+            </header>
+            <div class="profile-container">
+                <div class="profile-bg" id="profile-bg"></div>
+                <div class="profile-info">
+                    <div class="avatar-wrapper" id="profile-avatar-wrapper">
+                        <img src="" alt="头像" id="profile-avatar" class="avatar">
+                    </div>
+                    <div class="user-info">
+                        <h2 class="username" id="profile-username">点击登录</h2>
+                        <p class="user-id" id="profile-id">小红书号：--</p>
+                        <p class="user-desc" id="profile-desc">这个人很懒，什么都没写~</p>
+                    </div>
+                    <div class="edit-btn" id="edit-profile-btn">编辑资料</div>
+                </div>
+                <div class="stats">
+                    <div class="stat-item" onclick="showFollowList('following')">
+                        <span class="stat-num" id="following-count">0</span>
+                        <span class="stat-label">关注</span>
+                    </div>
+                    <div class="stat-item" onclick="showFollowList('followers')">
+                        <span class="stat-num" id="followers-count">0</span>
+                        <span class="stat-label">粉丝</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num" id="likes-count">0</span>
+                        <span class="stat-label">获赞</span>
+                    </div>
+                </div>
+                <div class="profile-tabs">
+                    <div class="profile-tab active" data-tab="posts">
+                        <i class="fas fa-th"></i>
+                        <span>作品</span>
+                    </div>
+                    <div class="profile-tab" data-tab="liked">
+                        <i class="fas fa-heart"></i>
+                        <span>点赞</span>
+                    </div>
+                    <div class="profile-tab" data-tab="collected">
+                        <i class="fas fa-star"></i>
+                        <span>收藏</span>
+                    </div>
+                </div>
+                <div class="profile-content">
+                    <div class="posts-grid" id="posts-grid"></div>
+                    <div class="liked-grid hidden" id="liked-grid"></div>
+                    <div class="collected-grid hidden" id="collected-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <div class="nav-item active" data-page="home">
+                <i class="fas fa-home"></i>
+                <span>首页</span>
+            </div>
+            <div class="nav-item publish-btn-nav" data-page="publish">
+                <div class="publish-icon">
+                    <i class="fas fa-plus"></i>
+                </div>
+            </div>
+            <div class="nav-item" data-page="profile">
+                <i class="fas fa-user"></i>
+                <span>我的</span>
+            </div>
+        </nav>
+
+        <div id="login-modal" class="modal">
+            <div class="modal-content login-content">
+                <div class="login-header">
+                    <img src="https://via.placeholder.com/80x80/ff2442/ffffff?text=XHS" alt="Logo" class="login-logo">
+                    <h2>欢迎来到小红书</h2>
+                </div>
+                <div class="login-form">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="login-username" placeholder="请输入用户名">
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="login-password" placeholder="请输入密码">
+                    </div>
+                    <button class="login-submit" onclick="handleLogin()">登录</button>
+                    <p class="login-tip">提示：任意用户名密码即可登录</p>
+                </div>
+                <div class="login-footer">
+                    <span>其他登录方式</span>
+                    <div class="other-login">
+                        <i class="fab fa-weixin"></i>
+                        <i class="fab fa-qq"></i>
+                        <i class="fab fa-weibo"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="post-detail-modal" class="modal">
+            <div class="modal-content post-detail-content">
+                <div class="post-detail-header">
+                    <button class="back-btn" onclick="closePostDetail()">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <span class="page-title">笔记详情</span>
+                    <div class="more-actions" onclick="showSharePanel()">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </div>
+                </div>
+                <div class="post-detail-body">
+                    <img src="" alt="" class="post-detail-image" id="detail-image">
+                    <div class="post-detail-info">
+                        <div class="author-info">
+                            <img src="" alt="" class="author-avatar" id="detail-author-avatar">
+                            <div class="author-meta">
+                                <span class="author-name" id="detail-author-name"></span>
+                                <span class="post-time" id="detail-post-time"></span>
+                            </div>
+                            <button class="follow-btn" id="detail-follow-btn">关注</button>
+                        </div>
+                        <h2 class="post-detail-title" id="detail-title"></h2>
+                        <p class="post-detail-content" id="detail-content"></p>
+                        <div class="post-tags" id="detail-tags"></div>
+                    </div>
+                    <div class="comments-section">
+                        <h3>评论 <span id="comment-count">(0)</span></h3>
+                        <div class="comments-list" id="comments-list"></div>
+                        <div class="comment-input">
+                            <input type="text" id="comment-input" placeholder="说点什么...">
+                            <button onclick="submitComment()">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="post-detail-footer">
+                    <div class="action-btn" id="detail-like-btn" onclick="toggleDetailLike()">
+                        <i class="far fa-heart"></i>
+                        <span id="detail-like-count">0</span>
+                    </div>
+                    <div class="action-btn" id="detail-collect-btn" onclick="toggleDetailCollect()">
+                        <i class="far fa-star"></i>
+                        <span>收藏</span>
+                    </div>
+                    <div class="action-btn" onclick="showSharePanel()">
+                        <i class="fas fa-share-alt"></i>
+                        <span>分享</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="follow-list-modal" class="modal">
+            <div class="modal-content follow-list-content">
+                <div class="follow-list-header">
+                    <span class="follow-list-title" id="follow-list-title">关注列表</span>
+                    <button class="close-btn" onclick="closeFollowList()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="follow-tabs">
+                    <div class="follow-tab active" data-type="following">关注</div>
+                    <div class="follow-tab" data-type="followers">粉丝</div>
+                </div>
+                <div class="follow-list" id="follow-list"></div>
+            </div>
+        </div>
+
+        <div id="share-panel" class="share-panel">
+            <div class="share-panel-content">
+                <div class="share-panel-header">
+                    <span>分享至</span>
+                    <button class="close-btn" onclick="closeSharePanel()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="share-options">
+                    <div class="share-option" onclick="shareToFriend()">
+                        <div class="share-icon wechat">
+                            <i class="fab fa-weixin"></i>
+                        </div>
+                        <span>微信好友</span>
+                    </div>
+                    <div class="share-option" onclick="shareToMoments()">
+                        <div class="share-icon moments">
+                            <i class="fas fa-circle-notch"></i>
+                        </div>
+                        <span>朋友圈</span>
+                    </div>
+                    <div class="share-option" onclick="copyLink()">
+                        <div class="share-icon link">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <span>复制链接</span>
+                    </div>
+                    <div class="share-option" onclick="reportPost()">
+                        <div class="share-icon report">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <span>举报</span>
+                    </div>
+                </div>
+                <button class="share-cancel" onclick="closeSharePanel()">取消</button>
+            </div>
+        </div>
+
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
